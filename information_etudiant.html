@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Étudiant - Informations Personnelles</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête avec logo -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Sakan-Portal</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Compte</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Personnel</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Académique</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Tuteur</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Documents</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Formulaire principal -->
+        <main class="main-content">
+            <div class="form-header">
+                <h1><i class="fas fa-user-circle"></i> Informations Personnelles</h1>
+                <p class="subtitle">Étape 2/5 - Veuillez remplir vos informations personnelles</p>
+            </div>
+
+            <form id="infoPersonnelForm" novalidate>
+                <!-- Code Massar -->
+                <div class="input-group">
+                    <label for="massar">
+                        <i class="fas fa-id-card"></i> Code Massar
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="massar" name="massar" placeholder="EX: G123456789" required>
+                        <i class="fas fa-info-circle input-icon"></i>
+                    </div>
+                    <div class="error-message" id="massar-error"></div>
+                </div>
+
+                <!-- Nom -->
+                <div class="input-group">
+                    <label for="nom">
+                        <i class="fas fa-user"></i> Nom
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="nom" name="nom" placeholder="Votre nom de famille" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="error-message" id="nom-error"></div>
+                </div>
+
+                <!-- Prénom -->
+                <div class="input-group">
+                    <label for="prenom">
+                        <i class="fas fa-user"></i> Prénom
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="error-message" id="prenom-error"></div>
+                </div>
+
+                <!-- Date de naissance -->
+                <div class="input-group">
+                    <label for="date_naissance">
+                        <i class="fas fa-birthday-cake"></i> Date de naissance
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="date_naissance" name="date_naissance" placeholder="JJ/MM/AAAA" required>
+                        <i class="fas fa-info-circle input-icon"></i>
+                    </div>
+                    <div class="error-message" id="date-error"></div>
+                </div>
+
+                <!-- Genre -->
+                <div class="input-group">
+                    <label><i class="fas fa-venus-mars"></i> Genre <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="homme" name="genre">
+                            <label for="homme">
+                                <i class="fas fa-male"></i> Homme
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="femme" name="genre">
+                            <label for="femme">
+                                <i class="fas fa-female"></i> Femme
+                            </label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="genre-error"></div>
+                </div>
+
+                <!-- Numéro CIN -->
+                <div class="input-group">
+                    <label for="cin">
+                        <i class="fas fa-address-card"></i> Numéro de la carte nationale (CIN)
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="cin" name="cin" placeholder="Ex: AB123456" required>
+                        <i class="fas fa-id-card input-icon"></i>
+                    </div>
+                    <div class="error-message" id="cin-error"></div>
+                </div>
+
+                <!-- Téléphone -->
+                <div class="input-group">
+                    <label for="telephone">
+                        <i class="fas fa-phone"></i> Numéro de téléphone
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="telephone" name="telephone" placeholder="Ex: 0612345678" required>
+                        <i class="fas fa-mobile-alt input-icon"></i>
+                    </div>
+                    <div class="error-message" id="telephone-error"></div>
+                </div>
+
+                <!-- Adresse -->
+                <div class="input-group">
+                    <label for="adresse">
+                        <i class="fas fa-home"></i> Adresse du domicile
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="adresse" name="adresse" placeholder="Votre adresse complète" required>
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                    </div>
+                    <div class="error-message" id="adresse-error"></div>
+                </div>
+
+                <!-- Province -->
+                <div class="input-group">
+                    <label for="province">
+                        <i class="fas fa-map"></i> Province / Préfecture
+                        <span class="required">*</span>
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="text" id="province" name="province" placeholder="Ex: Casablanca" required>
+                        <i class="fas fa-city input-icon"></i>
+                    </div>
+                    <div class="error-message" id="province-error"></div>
+                </div>
+
+                <!-- Situation de handicap -->
+                <div class="input-group">
+                    <label><i class="fas fa-wheelchair"></i> Situation d'handicap <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="handicap_oui" name="handicap">
+                            <label for="handicap_oui">Oui</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="handicap_non" name="handicap" checked>
+                            <label for="handicap_non">Non</label>
+                        </div>
+                    </div>
+                    <div class="hint">Si oui, veuillez préciser dans la section documents</div>
+                </div>
+
+                <!-- Message de succès -->
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Informations enregistrées!</h3>
+                        <p>Redirection vers la page suivante...</p>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Boutons de navigation -->
+            <div class="navigation">
+                <a href="Création de Compte.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+                <button type="button" id="btnSuivant" class="btn btn-primary">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>Besoin d'aide? <a href="#" class="link">Contactez le support</a> | <a href="#" class="link">FAQ</a></p>
+            <p class="copyright">© 2025 Sakan-Étudient - Système d'inscription étudiant</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialisation spécifique à cette page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mettre à jour la barre de progression
+            updateProgress(2);
+            
+            // Initialiser la validation pour cette page
+            initPage2Validation();
+            
+        });
+        
+    </script>
+</body>
+</html>

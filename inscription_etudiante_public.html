@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Étudiante Publique | Pré-Sélection Universitaire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VERSION OPTIMISÉE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #C3C3C6;
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== CADRE PRINCIPAL SIMPLIFIÉ ===== */
+        .main-frame {
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #3b82f6;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 100, 255, 0.2);
+            margin: 30px auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0066ff, transparent);
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            color: #0066ff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgb(37, 35, 35);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 100, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+        }
+
+        /* ===== CARDS OPTIMISÉES ===== */
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(13, 27, 42, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 100, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00ccff;
+            box-shadow: 0 10px 25px rgba(0, 100, 255, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #0066ff, #00ccff);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ===== LISTE OPTIMISÉE ===== */
+        .requirements-list {
+            list-style: none;
+        }
+
+        .requirements-list li {
+            position: relative;
+            padding: 15px 0 15px 40px;
+            margin-bottom: 10px;
+            color: #c0d6ff;
+            border-bottom: 1px solid rgba(0, 100, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .requirements-list li:hover {
+            background: rgba(0, 100, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+
+        .requirements-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #0066ff, #00aaff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ===== NAVIGATION OPTIMISÉE ===== */
+        .navigation {
+            background: rgba(13, 27, 42, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 100, 255, 0.3);
+            position: relative;
+        }
+
+        .navigation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #0066ff, #00ccff);
+        }
+
+        .nav-title {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            min-width: 220px;
+            text-align: center;
+            font-size: 1rem;
+            text-transform: uppercase;
+            border: none;
+            box-shadow: 0 8px 20px rgba(0, 100, 255, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 100, 255, 0.4);
+            background: linear-gradient(135deg, #0055cc 0%, #0099ff 100%);
+        }
+
+        .nav-button.secondary {
+            background: transparent;
+            color: #00ccff;
+            border: 2px solid #00ccff;
+            box-shadow: 0 8px 20px rgba(0, 200, 255, 0.2);
+        }
+
+        .nav-button.secondary:hover {
+            background: rgba(0, 200, 255, 0.1);
+            color: #ffffff;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 100, 255, 0.2);
+            color: #273e6d;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* ===== BOÎTE INFO ===== */
+        .info-box {
+            text-align: center;
+            background: rgba(0, 50, 100, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1px solid rgba(0, 100, 255, 0.2);
+        }
+        
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .conditions-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                max-width: 280px;
+                padding: 15px 25px;
+            }
+            
+            .navigation {
+                padding: 25px 15px;
+            }
+            
+            .main-frame {
+                padding: 20px;
+                margin: 20px auto;
+            }
+        }
+
+        /* ===== ANIMATIONS LÉGÈRES ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .main-frame {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .card, .navigation {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* ===== PREFERS-REDUCED-MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .card:hover {
+                transform: none;
+            }
+            
+            .nav-button:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cadre Principal -->
+        <div class="main-frame">
+            <!-- En-tête -->
+            <header class="header">
+                <span class="badge">ACCÈS EXCLUSIF 2024</span>
+                <h1 class="main-title">INSCRIPTION ÉTUDIANTE PUBLIQUE</h1>
+                <p class="subtitle">
+                    Votre parcours vers l'excellence académique commence ici. 
+                    Système de pré-sélection automatisé et sécurisé.
+                </p>
+            </header>
+
+            <!-- Section des Conditions -->
+            <div class="conditions-grid">
+                <!-- Carte Conditions d'Éligibilité -->
+                <div class="card">
+                    <h2 class="card-title">CRITÈRES D'ÉLIGIBILITÉ</h2>
+                    <ul class="requirements-list">
+                        <li>
+                            <strong>Âge maximum :</strong> 25 ans révolus au 1er septembre 2024
+                        </li>
+                        <li>
+                            <strong>Performance académique :</strong> Moyenne minimale de 12/20 exigée
+                        </li>
+                        <li>
+                            <strong>Statut financier :</strong> Revenu familial annuel sous plafond réglementaire
+                        </li>
+                        <li>
+                            <strong>Citoyenneté :</strong> Nationalité ou résidence légale établie
+                        </li>
+                        <li>
+                            <strong>Diplôme requis :</strong> Baccalauréat ou équivalent reconnu
+                        </li>
+                        <li>
+                            <strong>Première inscription :</strong> Candidature initiale dans le supérieur
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Carte Documents Requis -->
+                <div class="card">
+                    <h2 class="card-title">DOCUMENTS OBLIGATOIRES</h2>
+                    <ul class="requirements-list">
+                        <li>
+                            <strong>Attestation académique :</strong> Diplôme légalisé et relevés complets
+                        </li>
+                        <li>
+                            <strong>Identification :</strong> CNI/Passeport biométrique valide
+                        </li>
+                        <li>
+                            <strong>Photographie :</strong> 4 portraits format réglementaire récents
+                        </li>
+                        <li>
+                            <strong>Certificat médical :</strong> Établi par médecin agréé (< 3 mois)
+                        </li>
+                        <li>
+                            <strong>Justificatif de domicile :</strong> Quittance ou attestation officielle
+                        </li>
+                        <li>
+                            <strong>Preuves financières :</strong> Avis d'imposition ou attestation de revenus
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Boîte d'information -->
+            <div class="info-box">
+                <h3 style="color: hsl(8, 95%, 51%); margin-bottom: 15px;">⚠️ INFORMATIONS CRUCIALES</h3>
+                <p style="color: #0768f1; font-size: 1rem;">
+                    <strong>Date limite :</strong> 30 juin 2024 à 23h59 (heure locale)<br>
+                    <strong>Validation :</strong> Dossiers incomplets seront automatiquement rejetés<br>
+                    <strong>Confirmation :</strong> Notification par email sous 72 heures
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <h3 class="nav-title">INITIER LE PROCESSUS D'INSCRIPTION</h3>
+                <div class="nav-buttons">
+                    <a href="le_verifications.html" class="nav-button">
+                        <i class="fas fa-lock"></i> DÉMARRER LA PROCÉDURE
+                    </a>
+                    <a href="description_de_site.html" class="nav-button secondary">
+                        <i class="fas fa-arrow-left"></i> RETOUR À L'ACCUEIL
+                    </a>
+                </div>
+                <p style="text-align: center; margin-top: 25px; color: #88aaff; font-size: 0.9rem;">
+                    <strong>Temps estimé :</strong> 15-25 minutes | <strong>Sécurité :</strong> Cryptage AES-256 | <strong>Support :</strong> 24h/24 & 7j/7
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR - DIRECTION DES INSCRIPTIONS</p>
+            <p>SYSTÈME CERTIFIÉ ISO 27001 | PROTECTION DES DONNÉES RGPD</p>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: #273e6d;">
+                Contact sécurisé : secured@inscription-academique.gouv.fr | Hotline : 0800 000 000
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ===== INITIALISATION SIMPLIFIÉE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in progressif
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.3s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 50);
+            
+            // Effets de survol légers
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '5';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+            
+            // Message de bienvenue
+            console.log('%c🔷 PORTAL D\'INSCRIPTION ÉTUDIANTE (Version Optimisée) 🔷', 
+                'color: #00ccff; font-size: 12px; font-weight: bold;');
+        });
+        
+        // ===== DÉTECTION PERFORMANCE =====
+        let lastTime = 0;
+        function checkPerformance() {
+            const now = performance.now();
+            const frameTime = now - lastTime;
+            
+            if (lastTime !== 0 && frameTime > 50) { // > 50ms = problème
+                console.warn(`Frame lente détectée: ${frameTime.toFixed(2)}ms`);
+            }
+            
+            lastTime = now;
+            requestAnimationFrame(checkPerformance);
+        }
+        
+        // Démarrer la surveillance des performances
+        setTimeout(() => {
+            requestAnimationFrame(checkPerformance);
+        }, 1000);
+    </script>
+</body>
+</html>

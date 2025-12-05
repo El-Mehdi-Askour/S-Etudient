@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Étudiant - Documents à Joindre</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête avec logo -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Sakan-Portal</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Information</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Documents</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Formulaire principal -->
+        <main class="main-content">
+            <div class="form-header">
+                <h1><i class="fas fa-file-upload"></i> Documents à Joindre</h1>
+                <p class="subtitle">- Veuillez télécharger les documents requis</p>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Tous les documents doivent être scannés en format PDF ou image (JPG, PNG). Taille maximale: 5MB par fichier.</p>
+                </div>
+            </div>
+
+            <form id="documentsForm" enctype="multipart/form-data" novalidate>
+                <!-- Copie de la CIN de l'étudiant -->
+                <div class="document-group">
+                    <div class="document-header">
+                        <div class="document-title">
+                            <i class="fas fa-id-card"></i>
+                            <h3>Copie de la carte nationale de l'étudiant</h3>
+                        </div>
+                        <span class="required-badge">Requis</span>
+                    </div>
+                    <p class="document-description">Carte d'identité nationale recto-verso scannée en couleur</p>
+                    
+                    <div class="file-upload-area" id="cin-etudiant-area">
+                        <input type="file" id="cin_etudiant" name="cin_etudiant" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez pour sélectionner ou glissez-déposez votre fichier</p>
+                            <p class="file-types">Formats acceptés: JPG, PNG, PDF</p>
+                        </div>
+                        <div class="file-preview" id="cin-etudiant-preview"></div>
+                    </div>
+                    <div class="error-message" id="cin-etudiant-error"></div>
+                </div>
+
+                <!-- Photo de l'étudiant -->
+                <div class="document-group">
+                    <div class="document-header">
+                        <div class="document-title">
+                            <i class="fas fa-camera"></i>
+                            <h3>Photo de l'étudiant</h3>
+                        </div>
+                        <span class="required-badge">Requis</span>
+                    </div>
+                    <p class="document-description">Photo d'identité récente (format passeport, fond blanc)</p>
+                    
+                    <div class="file-upload-area" id="photo-etudiant-area">
+                        <input type="file" id="photo_etudiant" name="photo_etudiant" accept=".jpg,.jpeg,.png" hidden>
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez pour sélectionner ou glissez-déposez votre fichier</p>
+                            <p class="file-types">Formats acceptés: JPG, PNG</p>
+                        </div>
+                        <div class="file-preview" id="photo-etudiant-preview"></div>
+                    </div>
+                    <div class="error-message" id="photo-etudiant-error"></div>
+                </div>
+
+                <!-- Relevé de notes du Bac -->
+                <div class="document-group">
+                    <div class="document-header">
+                        <div class="document-title">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Reçu de paiement des frais de dossier </h3>
+                        </div>
+                        <span class="required-badge">Requis</span>
+                    </div>
+                    <p class="document-description">Copie scannée du relevé de Reçu de paiement des frais de dossier</p>
+                    
+                    <div class="file-upload-area" id="Reçu-paiement-area">
+                        <input type="file" id="Reçu-paiement" name="Reçu-paiement" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez pour sélectionner ou glissez-déposez votre fichier</p>
+                            <p class="file-types">Formats acceptés: JPG, PNG, PDF</p>
+                        </div>
+                        <div class="file-preview" id="Reçu-paiement-preview"></div>
+                    </div>
+                    <div class="error-message" id="Reçu-paiement-error"></div>
+                </div>
+
+                <!-- Document optionnel: Certificat de handicap -->
+                <div class="document-group">
+                    <div class="document-header">
+                        <div class="document-title">
+                            <i class="fas fa-heart"></i>
+                            <h3>Certificat médical (si applicable)</h3>
+                        </div>
+                        <span class="optional-badge">Optionnel</span>
+                    </div>
+                    <p class="document-description">Certificat médical en cas de situation particulière (handicap, maladie chronique)</p>
+                    
+                    <div class="file-upload-area" id="certificat-medical-area">
+                        <input type="file" id="certificat_medical" name="certificat_medical" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez pour sélectionner ou glissez-déposez votre fichier</p>
+                            <p class="file-types">Formats acceptés: JPG, PNG, PDF</p>
+                        </div>
+                        <div class="file-preview" id="certificat-medical-preview"></div>
+                    </div>
+                </div>
+
+                <!-- Récapitulatif des documents -->
+                <div class="documents-summary">
+                    <h3><i class="fas fa-clipboard-check"></i> Récapitulatif des documents</h3>
+                    <div class="summary-list">
+                        <div class="summary-item">
+                            <span class="summary-name">CIN Étudiant:</span>
+                            <span class="summary-status" id="status-cin-etudiant">Non téléchargé</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-name">Photo étudiant:</span>
+                            <span class="summary-status" id="status-photo">Non téléchargé</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-name">Reçu-paiement:</span>
+                            <span class="summary-status" id="status-Reçu-paiement">Non téléchargé</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consentement final -->
+                <div class="consentement-box">
+                    <input type="checkbox" id="consentement" name="consentement" required>
+                    <label for="consentement">
+                        Je certifie sur l'honneur que les informations fournies et les documents joints sont exacts et conformes à la réalité. 
+                        J'accepte que ces données soient traitées conformément à la loi sur la protection des données personnelles.
+                    </label>
+                </div>
+                <div class="error-message" id="consentement-error"></div>
+
+                <!-- Message de succès final -->
+                <div class="success-message-final" id="success-message-final">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>Inscription complétée avec succès!</h3>
+                        <p>Votre dossier a été soumis et est en cours de traitement. Vous recevrez une confirmation par email dans les 48h.</p>
+                        <p>Numéro de dossier: <strong>INS-2024-78945</strong></p>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Boutons de navigation -->
+            <div class="navigation">
+                <a href="inscription_normal.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+                <button type="button" id="btnSoumettre" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> Soumettre l'inscription
+                </button>
+            </div>
+        </main>
+
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>Besoin d'aide? <a href="#" class="link">Contactez le support</a> | <a href="#" class="link">FAQ</a></p>
+            <p class="copyright">© 2025 Sakan-Étudient - Système d'inscription étudiant</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialisation spécifique à cette page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mettre à jour la barre de progression
+            updateProgress(2);
+            
+            // Initialiser la gestion des documents
+            initDocumentsPage();
+        });
+    </script>
+</body>
+</html>
